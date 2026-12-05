@@ -482,8 +482,8 @@ body.theme-light code {
             <div class="tab-pane fade show active" id="pills-summary" role="tabcard" aria-labelledby="pills-summary-tab">
 <div class="row">
   <div class="col-md-9 col-lg-12 main">
-   <h1 class="display-2 text-center">Petstore CRUD regression #7</h1>
-   <h5 class="text-center">Saturday, 05 December 2026 17:25:58</h5>
+   <h1 class="display-2 text-center">Petstore CRUD regression #8</h1>
+   <h5 class="text-center">Saturday, 05 December 2026 17:39:31</h5>
    <div class="row">
     <div class="col-lg-3 col-md-6">
      <div class="card text-white card-success">
@@ -545,6 +545,36 @@ body.theme-light code {
             </div>
         </div>
         </div>
+         <div class="row">
+            <div class="col-sm-12 mb-3">
+                <div class="card-deck">
+                <div class="card border-info" style="width: 50rem;">
+                    <h5 class="card-header bg-info text-center text-uppercase" style="height: 45px;">
+                        <a data-toggle="collapse" href="#environment-values" aria-expanded="true" aria-controls="collapse-example" id="environment-heading" class="env-heading collapsed d-block" style="color: white;">
+                            <i class="float-lg-right fa fa-chevron-down"></i>
+                                Environment Variables
+                            </a>
+                    </h5>
+                    <div id="environment-values" class="collapse" aria-labelledby="environment-heading">
+                    <div class="card-body">
+
+                        <div class="table-responsive dyn-height">
+                            <table class="table table-bordered">
+                            <thead class="thead-light text-center"><tr><th>Variable Name</th><th>Variable Value</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-nowrap">baseUrl</td>
+                                        <td>https://petstore3.swagger.io/api/v3</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
         <div class="row">
         <div class="col-sm-12 mb-3">
             <div class="card border-info">
@@ -564,9 +594,9 @@ Requests depend on each other and must run in order.</code>
             <div class="card border-info">
                 <div class="card-body">
                 <h5 class="card-title text-uppercase text-white text-center bg-info">Timings and Data</h5>
-                <span><i class="fas fa-stopwatch"></i></span><strong> Total run duration:</strong> 756ms<br>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Total run duration:</strong> 743ms<br>
                 <span><i class="fas fa-database"></i></span><strong> Total data received:</strong> 878B<br>
-                <span><i class="fas fa-stopwatch"></i></span><strong> Average response time:</strong> 96ms<br>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Average response time:</strong> 95ms<br>
                 </div>
             </div>
         </div>
@@ -595,7 +625,7 @@ Requests depend on each other and must run in order.</code>
                     </tr>
                     <tr>
                         <td>Test Scripts</td>
-                        <td class="text-center">6</td>
+                        <td class="text-center">12</td>
                         <td class="text-center">0</td>
                     </tr>
                     <tr class="">
@@ -653,17 +683,86 @@ Requests depend on each other and must run in order.</code>
     </div>
     <h6 class="text-uppercase text-muted" id="iterationSelected" style="padding-top: 10px;"></h6>
 	<div class="tab-content" id="execution-data">
-            <div id="folder-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6" class="card-deck iteration-0">
+            <div id="folder-00c5a5d4-63f5-4532-93a8-7b9436a6eac8" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6" aria-expanded="false" aria-controls="collapse" id="requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8" aria-expanded="false" aria-controls="collapse" id="requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8" class="collapsed text-white z-block">
                     Iteration: 1 - 01 Create pet <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6" class="collapse" aria-labelledby="requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6">
+                    <div id="collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8" class="collapse" aria-labelledby="requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**POST /pet**
+        
+        Pre-request script:
+        
+        &#x60;&#x60;&#x60;javascript
+        // Unique id per run so parallel/previous runs on the shared Petstore do not collide
+        const petId &#x3D; Date.now() * 1000 + Math.floor(Math.random() * 1000);
+        pm.collectionVariables.set(&quot;petId&quot;, String(petId));
+        pm.collectionVariables.set(&quot;petName&quot;, &quot;Rex-&quot; + petId);
+        pm.collectionVariables.set(&quot;petStatus&quot;, &quot;available&quot;);
+        pm.collectionVariables.set(&quot;updatedName&quot;, &quot;Rex-updated-&quot; + petId);
+        pm.collectionVariables.set(&quot;updatedStatus&quot;, &quot;sold&quot;);
+        &#x60;&#x60;&#x60;
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 200&quot;, function () {
+            pm.response.to.have.status(200);
+        });
+        pm.test(&quot;Content-Type is JSON&quot;, function () {
+            pm.response.to.have.header(&quot;Content-Type&quot;);
+            pm.expect(pm.response.headers.get(&quot;Content-Type&quot;)).to.include(&quot;application/json&quot;);
+        });
+        const pet &#x3D; pm.response.json();
+        pm.test(&quot;id matches the created pet&quot;, function () {
+            pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(&quot;petId&quot;));
+        });
+        pm.test(&quot;Created pet name is &quot; + pm.collectionVariables.get(&quot;petName&quot;), function () {
+            pm.expect(pet.name).to.eql(pm.collectionVariables.get(&quot;petName&quot;));
+        });
+        pm.test(&quot;Created pet status is &quot; + pm.collectionVariables.get(&quot;petStatus&quot;), function () {
+            pm.expect(pet.status).to.eql(pm.collectionVariables.get(&quot;petStatus&quot;));
+        });
+        
+        const petSchema &#x3D; {
+            type: &quot;object&quot;,
+            required: [&quot;id&quot;, &quot;name&quot;, &quot;photoUrls&quot;],
+            properties: {
+                id: { type: &quot;integer&quot; },
+                name: { type: &quot;string&quot; },
+                category: { type: &quot;object&quot;, properties: { id: { type: &quot;integer&quot; }, name: { type: &quot;string&quot; } } },
+                photoUrls: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+                tags: { type: &quot;array&quot;, items: { type: &quot;object&quot; } },
+                status: { type: &quot;string&quot;, enum: [&quot;available&quot;, &quot;pending&quot;, &quot;sold&quot;] }
+            }
+        };
+        pm.test(&quot;Body matches Pet schema&quot;, function () {
+            pm.response.to.have.jsonSchema(petSchema);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -678,7 +777,7 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 296ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 276ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 208B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -722,7 +821,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">a4a66883-84d7-4610-872f-de72b7325720</td>
+                                                        <td class="text-wrap">401b1af8-9650-47f4-b3b7-66d46184c320</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -756,10 +855,10 @@ Requests depend on each other and must run in order.</code>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
                                         <div class="dyn-height">
                                             <pre><code id="copyReqText-0" class="prettyPrint">{
-          &quot;id&quot;: 1796491557422600,
-          &quot;name&quot;: &quot;Rex-1796491557422600&quot;,
+          &quot;id&quot;: 1796492370613288,
+          &quot;name&quot;: &quot;Rex-1796492370613288&quot;,
           &quot;category&quot;: { &quot;id&quot;: 1, &quot;name&quot;: &quot;Dogs&quot; },
-          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-1796491557422600.png&quot;],
+          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-1796492370613288.png&quot;],
           &quot;tags&quot;: [{ &quot;id&quot;: 1, &quot;name&quot;: &quot;api-testing&quot; }],
           &quot;status&quot;: &quot;available&quot;
         }</code></pre>
@@ -784,7 +883,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:57 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:30 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -833,15 +932,54 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-0575e733-6ea5-49be-ad6f-0ca7ed2f1574" class="prettyPrint">{&quot;id&quot;:1796491557422600,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796491557422600&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796491557422600.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre>
+                                                <pre><code id="copyText-309b66c3-e876-4249-af52-13eac67cecd6" class="prettyPrint">{&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-0575e733-6ea5-49be-ad6f-0ca7ed2f1574">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-309b66c3-e876-4249-af52-13eac67cecd6">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">POST https://petstore3.swagger.io/api/v3/pet</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Request body: {
+          &quot;id&quot;: 1796492370613288,
+          &quot;name&quot;: &quot;Rex-1796492370613288&quot;,
+          &quot;category&quot;: { &quot;id&quot;: 1, &quot;name&quot;: &quot;Dogs&quot; },
+          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-1796492370613288.png&quot;],
+          &quot;tags&quot;: [{ &quot;id&quot;: 1, &quot;name&quot;: &quot;api-testing&quot; }],
+          &quot;status&quot;: &quot;available&quot;
+        }</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 200 OK (276 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: {&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -870,7 +1008,7 @@ Requests depend on each other and must run in order.</code>
                                                     <td class="text-center ">0</td>
                                                 </tr>
                                                 <tr >
-                                                    <td >Created pet name is Rex-1796491557422600</td>
+                                                    <td >Created pet name is Rex-1796492370613288</td>
                                                     <td class="text-center bg-success">1</td>
                                                     <td class="text-center ">0</td>
                                                     <td class="text-center ">0</td>
@@ -931,17 +1069,74 @@ Requests depend on each other and must run in order.</code>
                 </div>
             </div>
             </div>
-            <div id="folder-a39aded7-8025-4948-ac2c-da266335e9a0" class="card-deck iteration-0">
+            <div id="folder-9afc6830-6c67-43cb-82bd-2e703c366ed6" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-a39aded7-8025-4948-ac2c-da266335e9a0" aria-expanded="false" aria-controls="collapse" id="requests-a39aded7-8025-4948-ac2c-da266335e9a0" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6" aria-expanded="false" aria-controls="collapse" id="requests-9afc6830-6c67-43cb-82bd-2e703c366ed6" class="collapsed text-white z-block">
                     Iteration: 1 - 02 Get created pet <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-a39aded7-8025-4948-ac2c-da266335e9a0" class="collapse" aria-labelledby="requests-a39aded7-8025-4948-ac2c-da266335e9a0">
+                    <div id="collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6" class="collapse" aria-labelledby="requests-9afc6830-6c67-43cb-82bd-2e703c366ed6">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**GET /pet/1796492370613288**
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 200&quot;, function () {
+            pm.response.to.have.status(200);
+        });
+        pm.test(&quot;Content-Type is JSON&quot;, function () {
+            pm.response.to.have.header(&quot;Content-Type&quot;);
+            pm.expect(pm.response.headers.get(&quot;Content-Type&quot;)).to.include(&quot;application/json&quot;);
+        });
+        const pet &#x3D; pm.response.json();
+        pm.test(&quot;id matches the created pet&quot;, function () {
+            pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(&quot;petId&quot;));
+        });
+        pm.test(&quot;Stored pet name is &quot; + pm.collectionVariables.get(&quot;petName&quot;), function () {
+            pm.expect(pet.name).to.eql(pm.collectionVariables.get(&quot;petName&quot;));
+        });
+        pm.test(&quot;Stored pet status is &quot; + pm.collectionVariables.get(&quot;petStatus&quot;), function () {
+            pm.expect(pet.status).to.eql(pm.collectionVariables.get(&quot;petStatus&quot;));
+        });
+        
+        const petSchema &#x3D; {
+            type: &quot;object&quot;,
+            required: [&quot;id&quot;, &quot;name&quot;, &quot;photoUrls&quot;],
+            properties: {
+                id: { type: &quot;integer&quot; },
+                name: { type: &quot;string&quot; },
+                category: { type: &quot;object&quot;, properties: { id: { type: &quot;integer&quot; }, name: { type: &quot;string&quot; } } },
+                photoUrls: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+                tags: { type: &quot;array&quot;, items: { type: &quot;object&quot; } },
+                status: { type: &quot;string&quot;, enum: [&quot;available&quot;, &quot;pending&quot;, &quot;sold&quot;] }
+            }
+        };
+        pm.test(&quot;Body matches Pet schema&quot;, function () {
+            pm.response.to.have.jsonSchema(petSchema);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -949,14 +1144,14 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
-                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796491557422600" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796491557422600</a><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796492370613288" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796492370613288</a><br>
                                     </div>
                                 </div>
                                 <div class="card border-info" style="width: 50rem;">
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 56ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 60ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 208B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -996,7 +1191,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">6b955c0e-5255-4ff8-a968-c6d2d1da7a10</td>
+                                                        <td class="text-wrap">549ea74e-61c1-4913-b198-4b96accd4311</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -1030,7 +1225,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:57 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:30 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -1079,15 +1274,44 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-d3fd521a-1828-4d0c-bd47-dc3d974e0de4" class="prettyPrint">{&quot;id&quot;:1796491557422600,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796491557422600&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796491557422600.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre>
+                                                <pre><code id="copyText-dca6349b-5f78-41ef-8108-cee14a9214f6" class="prettyPrint">{&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-d3fd521a-1828-4d0c-bd47-dc3d974e0de4">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-dca6349b-5f78-41ef-8108-cee14a9214f6">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">GET https://petstore3.swagger.io/api/v3/pet/1796492370613288</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 200 OK (60 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: {&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;available&quot;}</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -1116,7 +1340,7 @@ Requests depend on each other and must run in order.</code>
                                                     <td class="text-center ">0</td>
                                                 </tr>
                                                 <tr >
-                                                    <td >Stored pet name is Rex-1796491557422600</td>
+                                                    <td >Stored pet name is Rex-1796492370613288</td>
                                                     <td class="text-center bg-success">1</td>
                                                     <td class="text-center ">0</td>
                                                     <td class="text-center ">0</td>
@@ -1177,17 +1401,82 @@ Requests depend on each other and must run in order.</code>
                 </div>
             </div>
             </div>
-            <div id="folder-20c9a6bd-3486-4e0e-85f6-96285ab264bf" class="card-deck iteration-0">
+            <div id="folder-66638d7f-19fe-4338-9980-6f7350e17e59" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf" aria-expanded="false" aria-controls="collapse" id="requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-66638d7f-19fe-4338-9980-6f7350e17e59" aria-expanded="false" aria-controls="collapse" id="requests-66638d7f-19fe-4338-9980-6f7350e17e59" class="collapsed text-white z-block">
                     Iteration: 1 - 03 Update pet <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf" class="collapse" aria-labelledby="requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf">
+                    <div id="collapse-66638d7f-19fe-4338-9980-6f7350e17e59" class="collapse" aria-labelledby="requests-66638d7f-19fe-4338-9980-6f7350e17e59">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**PUT /pet**
+        
+        Pre-request script:
+        
+        &#x60;&#x60;&#x60;javascript
+        // The update reuses the same body template with new values
+        pm.collectionVariables.set(&quot;petName&quot;, pm.collectionVariables.get(&quot;updatedName&quot;));
+        pm.collectionVariables.set(&quot;petStatus&quot;, pm.collectionVariables.get(&quot;updatedStatus&quot;));
+        &#x60;&#x60;&#x60;
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 200&quot;, function () {
+            pm.response.to.have.status(200);
+        });
+        pm.test(&quot;Content-Type is JSON&quot;, function () {
+            pm.response.to.have.header(&quot;Content-Type&quot;);
+            pm.expect(pm.response.headers.get(&quot;Content-Type&quot;)).to.include(&quot;application/json&quot;);
+        });
+        const pet &#x3D; pm.response.json();
+        pm.test(&quot;id matches the created pet&quot;, function () {
+            pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(&quot;petId&quot;));
+        });
+        pm.test(&quot;Updated name is &quot; + pm.collectionVariables.get(&quot;updatedName&quot;), function () {
+            pm.expect(pet.name).to.eql(pm.collectionVariables.get(&quot;updatedName&quot;));
+        });
+        pm.test(&quot;Updated status is &quot; + pm.collectionVariables.get(&quot;updatedStatus&quot;), function () {
+            pm.expect(pet.status).to.eql(pm.collectionVariables.get(&quot;updatedStatus&quot;));
+        });
+        
+        const petSchema &#x3D; {
+            type: &quot;object&quot;,
+            required: [&quot;id&quot;, &quot;name&quot;, &quot;photoUrls&quot;],
+            properties: {
+                id: { type: &quot;integer&quot; },
+                name: { type: &quot;string&quot; },
+                category: { type: &quot;object&quot;, properties: { id: { type: &quot;integer&quot; }, name: { type: &quot;string&quot; } } },
+                photoUrls: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+                tags: { type: &quot;array&quot;, items: { type: &quot;object&quot; } },
+                status: { type: &quot;string&quot;, enum: [&quot;available&quot;, &quot;pending&quot;, &quot;sold&quot;] }
+            }
+        };
+        pm.test(&quot;Body matches Pet schema&quot;, function () {
+            pm.response.to.have.jsonSchema(petSchema);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -1202,7 +1491,7 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 56ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 59ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 219B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -1246,7 +1535,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">e5b7e253-9dcd-4464-b1b6-2e26b8e26bf3</td>
+                                                        <td class="text-wrap">85dfb516-7840-4514-a175-d8a7df2d0be0</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -1280,10 +1569,10 @@ Requests depend on each other and must run in order.</code>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
                                         <div class="dyn-height">
                                             <pre><code id="copyReqText-2" class="prettyPrint">{
-          &quot;id&quot;: 1796491557422600,
-          &quot;name&quot;: &quot;Rex-updated-1796491557422600&quot;,
+          &quot;id&quot;: 1796492370613288,
+          &quot;name&quot;: &quot;Rex-updated-1796492370613288&quot;,
           &quot;category&quot;: { &quot;id&quot;: 1, &quot;name&quot;: &quot;Dogs&quot; },
-          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-updated-1796491557422600.png&quot;],
+          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],
           &quot;tags&quot;: [{ &quot;id&quot;: 1, &quot;name&quot;: &quot;api-testing&quot; }],
           &quot;status&quot;: &quot;sold&quot;
         }</code></pre>
@@ -1308,7 +1597,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:57 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:31 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -1357,15 +1646,54 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-277cb925-c297-4195-87de-d3662d3d9309" class="prettyPrint">{&quot;id&quot;:1796491557422600,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796491557422600&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796491557422600.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre>
+                                                <pre><code id="copyText-e3f77490-8b8e-4bd7-900e-8a781efd7bc6" class="prettyPrint">{&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-277cb925-c297-4195-87de-d3662d3d9309">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-e3f77490-8b8e-4bd7-900e-8a781efd7bc6">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">PUT https://petstore3.swagger.io/api/v3/pet</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Request body: {
+          &quot;id&quot;: 1796492370613288,
+          &quot;name&quot;: &quot;Rex-updated-1796492370613288&quot;,
+          &quot;category&quot;: { &quot;id&quot;: 1, &quot;name&quot;: &quot;Dogs&quot; },
+          &quot;photoUrls&quot;: [&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],
+          &quot;tags&quot;: [{ &quot;id&quot;: 1, &quot;name&quot;: &quot;api-testing&quot; }],
+          &quot;status&quot;: &quot;sold&quot;
+        }</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 200 OK (59 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: {&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -1394,7 +1722,7 @@ Requests depend on each other and must run in order.</code>
                                                     <td class="text-center ">0</td>
                                                 </tr>
                                                 <tr >
-                                                    <td >Updated name is Rex-updated-1796491557422600</td>
+                                                    <td >Updated name is Rex-updated-1796492370613288</td>
                                                     <td class="text-center bg-success">1</td>
                                                     <td class="text-center ">0</td>
                                                     <td class="text-center ">0</td>
@@ -1455,17 +1783,74 @@ Requests depend on each other and must run in order.</code>
                 </div>
             </div>
             </div>
-            <div id="folder-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294" class="card-deck iteration-0">
+            <div id="folder-77fa4aab-7c9b-4cf3-a404-1a2d11344a03" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294" aria-expanded="false" aria-controls="collapse" id="requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03" aria-expanded="false" aria-controls="collapse" id="requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03" class="collapsed text-white z-block">
                     Iteration: 1 - 04 Get updated pet <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294" class="collapse" aria-labelledby="requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294">
+                    <div id="collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03" class="collapse" aria-labelledby="requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**GET /pet/1796492370613288**
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 200&quot;, function () {
+            pm.response.to.have.status(200);
+        });
+        pm.test(&quot;Content-Type is JSON&quot;, function () {
+            pm.response.to.have.header(&quot;Content-Type&quot;);
+            pm.expect(pm.response.headers.get(&quot;Content-Type&quot;)).to.include(&quot;application/json&quot;);
+        });
+        const pet &#x3D; pm.response.json();
+        pm.test(&quot;id matches the created pet&quot;, function () {
+            pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(&quot;petId&quot;));
+        });
+        pm.test(&quot;Update persisted: name is &quot; + pm.collectionVariables.get(&quot;updatedName&quot;), function () {
+            pm.expect(pet.name).to.eql(pm.collectionVariables.get(&quot;updatedName&quot;));
+        });
+        pm.test(&quot;Update persisted: status is &quot; + pm.collectionVariables.get(&quot;updatedStatus&quot;), function () {
+            pm.expect(pet.status).to.eql(pm.collectionVariables.get(&quot;updatedStatus&quot;));
+        });
+        
+        const petSchema &#x3D; {
+            type: &quot;object&quot;,
+            required: [&quot;id&quot;, &quot;name&quot;, &quot;photoUrls&quot;],
+            properties: {
+                id: { type: &quot;integer&quot; },
+                name: { type: &quot;string&quot; },
+                category: { type: &quot;object&quot;, properties: { id: { type: &quot;integer&quot; }, name: { type: &quot;string&quot; } } },
+                photoUrls: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+                tags: { type: &quot;array&quot;, items: { type: &quot;object&quot; } },
+                status: { type: &quot;string&quot;, enum: [&quot;available&quot;, &quot;pending&quot;, &quot;sold&quot;] }
+            }
+        };
+        pm.test(&quot;Body matches Pet schema&quot;, function () {
+            pm.response.to.have.jsonSchema(petSchema);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -1473,14 +1858,14 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
-                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796491557422600" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796491557422600</a><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796492370613288" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796492370613288</a><br>
                                     </div>
                                 </div>
                                 <div class="card border-info" style="width: 50rem;">
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 56ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 59ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 219B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -1520,7 +1905,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">28781921-acf8-417e-903c-b54072af9226</td>
+                                                        <td class="text-wrap">2c101e1d-7bed-4442-9f32-d13eb3ea1b98</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -1554,7 +1939,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:57 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:31 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -1603,15 +1988,44 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-26c82042-27ac-409a-be76-d9082aa481a9" class="prettyPrint">{&quot;id&quot;:1796491557422600,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796491557422600&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796491557422600.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre>
+                                                <pre><code id="copyText-51ecad62-b78a-4f8a-881f-f13796a9eb73" class="prettyPrint">{&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-26c82042-27ac-409a-be76-d9082aa481a9">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-51ecad62-b78a-4f8a-881f-f13796a9eb73">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">GET https://petstore3.swagger.io/api/v3/pet/1796492370613288</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 200 OK (59 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: {&quot;id&quot;:1796492370613288,&quot;category&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Dogs&quot;},&quot;name&quot;:&quot;Rex-updated-1796492370613288&quot;,&quot;photoUrls&quot;:[&quot;https://example.com/Rex-updated-1796492370613288.png&quot;],&quot;tags&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;api-testing&quot;}],&quot;status&quot;:&quot;sold&quot;}</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -1640,7 +2054,7 @@ Requests depend on each other and must run in order.</code>
                                                     <td class="text-center ">0</td>
                                                 </tr>
                                                 <tr >
-                                                    <td >Update persisted: name is Rex-updated-1796491557422600</td>
+                                                    <td >Update persisted: name is Rex-updated-1796492370613288</td>
                                                     <td class="text-center bg-success">1</td>
                                                     <td class="text-center ">0</td>
                                                     <td class="text-center ">0</td>
@@ -1701,17 +2115,47 @@ Requests depend on each other and must run in order.</code>
                 </div>
             </div>
             </div>
-            <div id="folder-07422fc8-92fa-4c40-96ac-48d10fd7da19" class="card-deck iteration-0">
+            <div id="folder-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19" aria-expanded="false" aria-controls="collapse" id="requests-07422fc8-92fa-4c40-96ac-48d10fd7da19" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8" aria-expanded="false" aria-controls="collapse" id="requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8" class="collapsed text-white z-block">
                     Iteration: 1 - 05 Delete pet <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19" class="collapse" aria-labelledby="requests-07422fc8-92fa-4c40-96ac-48d10fd7da19">
+                    <div id="collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8" class="collapse" aria-labelledby="requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**DELETE /pet/1796492370613288**
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 200&quot;, function () {
+            pm.response.to.have.status(200);
+        });
+        pm.test(&quot;Body confirms deletion&quot;, function () {
+            pm.expect(pm.response.text()).to.include(&quot;Pet deleted&quot;);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -1719,14 +2163,14 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> DELETE</span><br>
-                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796491557422600" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796491557422600</a><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796492370613288" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796492370613288</a><br>
                                     </div>
                                 </div>
                                 <div class="card border-info" style="width: 50rem;">
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 57ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 59ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 11B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -1766,7 +2210,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">cb2d233b-89aa-47ca-ba0c-7f9a0cfe1dd2</td>
+                                                        <td class="text-wrap">93b452f4-1e2e-4129-86d9-d2574946ad43</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -1800,7 +2244,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:58 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:31 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -1849,15 +2293,44 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-b293762d-d4a3-4eb9-b688-35f826ecca54" class="prettyPrint">Pet deleted</code></pre>
+                                                <pre><code id="copyText-5dbd9afc-4d69-48de-b180-75f11751396d" class="prettyPrint">Pet deleted</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-b293762d-d4a3-4eb9-b688-35f826ecca54">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-5dbd9afc-4d69-48de-b180-75f11751396d">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">DELETE https://petstore3.swagger.io/api/v3/pet/1796492370613288</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 200 OK (59 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: Pet deleted</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -1923,17 +2396,47 @@ Requests depend on each other and must run in order.</code>
                 </div>
             </div>
             </div>
-            <div id="folder-30a45a50-e59f-445a-ab50-67b592e8657a" class="card-deck iteration-0">
+            <div id="folder-0f0487f7-a838-4cce-912a-cf9385aad96a" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
                     <div class="card-header  bg-success iteration-0">
-                        <a data-toggle="collapse" href="#" data-target="#collapse-30a45a50-e59f-445a-ab50-67b592e8657a" aria-expanded="false" aria-controls="collapse" id="requests-30a45a50-e59f-445a-ab50-67b592e8657a" class="collapsed text-white z-block">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-0f0487f7-a838-4cce-912a-cf9385aad96a" aria-expanded="false" aria-controls="collapse" id="requests-0f0487f7-a838-4cce-912a-cf9385aad96a" class="collapsed text-white z-block">
                     Iteration: 1 - 06 Verify deletion <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
                 </a>
                     </div>
-                    <div id="collapse-30a45a50-e59f-445a-ab50-67b592e8657a" class="collapse" aria-labelledby="requests-30a45a50-e59f-445a-ab50-67b592e8657a">
+                    <div id="collapse-0f0487f7-a838-4cce-912a-cf9385aad96a" class="collapse" aria-labelledby="requests-0f0487f7-a838-4cce-912a-cf9385aad96a">
                     <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Description</h5>
+                                        <div class="dyn-height">
+                                            <code class="renderMarkdown">**GET /pet/1796492370613288**
+        
+        Tests:
+        
+        &#x60;&#x60;&#x60;javascript
+        pm.test(&quot;Status code is 404&quot;, function () {
+            pm.response.to.have.status(404);
+        });
+        pm.test(&quot;Body says Pet not found&quot;, function () {
+            pm.expect(pm.response.text()).to.include(&quot;Pet not found&quot;);
+        });
+        
+        pm.test(&quot;Response time is below 5000 ms&quot;, function () {
+            pm.expect(pm.response.responseTime).to.be.below(5000);
+        });
+        &#x60;&#x60;&#x60;
+        </code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-3">
                                 <div class="card-deck">
@@ -1941,14 +2444,14 @@ Requests depend on each other and must run in order.</code>
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
-                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796491557422600" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796491557422600</a><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://petstore3.swagger.io/api/v3/pet/1796492370613288" target="_blank">https://petstore3.swagger.io/api/v3/pet/1796492370613288</a><br>
                                     </div>
                                 </div>
                                 <div class="card border-info" style="width: 50rem;">
                                     <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
                                     <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 404 - Not Found</span><br>
-                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 55ms</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 59ms</span><br>
                                     <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 13B</span><br>
                                     <hr>
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
@@ -1988,7 +2491,7 @@ Requests depend on each other and must run in order.</code>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Postman-Token</td>
-                                                        <td class="text-wrap">c10e8bb1-dcf9-42b2-90ae-bd487ec9a6cf</td>
+                                                        <td class="text-wrap">d1ec4a49-d026-481f-98ce-f9ae8c51b3dc</td>
                                                     </tr>
                                                     <tr>
                                                         <td class="text-nowrap">Host</td>
@@ -2022,7 +2525,7 @@ Requests depend on each other and must run in order.</code>
                                             <tbody>
                                                 <tr>
                                                     <td class="text-nowrap">Date</td>
-                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:25:58 GMT</td>
+                                                    <td class="text-wrap">Sat, 05 Dec 2026 17:39:31 GMT</td>
                                                 </tr>
                                                 <tr>
                                                     <td class="text-nowrap">Content-Type</td>
@@ -2071,15 +2574,44 @@ Requests depend on each other and must run in order.</code>
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-9c8b80c8-5caf-4145-af83-0c1ea0e1c6e4" class="prettyPrint">Pet not found</code></pre>
+                                                <pre><code id="copyText-37edf569-641a-4b4a-b129-3d3d5a799e4a" class="prettyPrint">Pet not found</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-9c8b80c8-5caf-4145-af83-0c1ea0e1c6e4">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-37edf569-641a-4b4a-b129-3d3d5a799e4a">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
                             </div>
                             </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Console Logs</h5>
+                                    <div class="dyn-height">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Log Messages</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">GET https://petstore3.swagger.io/api/v3/pet/1796492370613288</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Status: 404 Not Found (59 ms)</code></pre></td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;"><pre><code class="prettyPrint">Response body: Pet not found</code></pre></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
                         </div>
                         <div class="row">
                             <div class="card border-info">
@@ -2233,57 +2765,57 @@ $('#openAllRequests').on('click', function(e) {
 let clickCount = $(this).data("clickCount") || 1
 switch (clickCount){
     case 1:
-            $('#requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('collapsed')
-            $('#collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('collapsed')
-            $('#requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('show')
-            $('#collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('show')
-            $('#requests-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('collapsed')
-            $('#collapse-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('collapsed')
-            $('#requests-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('show')
-            $('#collapse-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('show')
-            $('#requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('collapsed')
-            $('#collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('collapsed')
-            $('#requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('show')
-            $('#collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('show')
-            $('#requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('collapsed')
-            $('#collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('collapsed')
-            $('#requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('show')
-            $('#collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('show')
-            $('#requests-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('collapsed')
-            $('#collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('collapsed')
-            $('#requests-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('show')
-            $('#collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('show')
-            $('#requests-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('collapsed')
-            $('#collapse-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('collapsed')
-            $('#requests-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('show')
-            $('#collapse-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('show')
+            $('#requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('collapsed')
+            $('#collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('collapsed')
+            $('#requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('show')
+            $('#collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('show')
+            $('#requests-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('collapsed')
+            $('#collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('collapsed')
+            $('#requests-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('show')
+            $('#collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('show')
+            $('#requests-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('collapsed')
+            $('#collapse-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('collapsed')
+            $('#requests-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('show')
+            $('#collapse-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('show')
+            $('#requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('collapsed')
+            $('#collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('collapsed')
+            $('#requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('show')
+            $('#collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('show')
+            $('#requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('collapsed')
+            $('#collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('collapsed')
+            $('#requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('show')
+            $('#collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('show')
+            $('#requests-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('collapsed')
+            $('#collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('collapsed')
+            $('#requests-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('show')
+            $('#collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('show')
         $('#openAllRequests').html("Collapse Requests");
         break;
     case 2:
-            $('#requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('collapsed')
-            $('#collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('collapsed')
-            $('#requests-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('show')
-            $('#collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('show')
-            $('#requests-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('collapsed')
-            $('#collapse-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('collapsed')
-            $('#requests-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('show')
-            $('#collapse-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('show')
-            $('#requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('collapsed')
-            $('#collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('collapsed')
-            $('#requests-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('show')
-            $('#collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('show')
-            $('#requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('collapsed')
-            $('#collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('collapsed')
-            $('#requests-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('show')
-            $('#collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('show')
-            $('#requests-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('collapsed')
-            $('#collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('collapsed')
-            $('#requests-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('show')
-            $('#collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('show')
-            $('#requests-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('collapsed')
-            $('#collapse-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('collapsed')
-            $('#requests-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('show')
-            $('#collapse-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('show')
+            $('#requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('collapsed')
+            $('#collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('collapsed')
+            $('#requests-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('show')
+            $('#collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('show')
+            $('#requests-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('collapsed')
+            $('#collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('collapsed')
+            $('#requests-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('show')
+            $('#collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('show')
+            $('#requests-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('collapsed')
+            $('#collapse-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('collapsed')
+            $('#requests-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('show')
+            $('#collapse-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('show')
+            $('#requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('collapsed')
+            $('#collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('collapsed')
+            $('#requests-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('show')
+            $('#collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('show')
+            $('#requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('collapsed')
+            $('#collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('collapsed')
+            $('#requests-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('show')
+            $('#collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('show')
+            $('#requests-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('collapsed')
+            $('#collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('collapsed')
+            $('#requests-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('show')
+            $('#collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('show')
         $('#openAllRequests').html("Expand Requests");
         break;
 }
@@ -2299,57 +2831,57 @@ $('#openAllSkipped').on('click', function(e) {
 let clickCount = $(this).data("clickCount") || 1
 switch (clickCount){
     case 1:
-            $('#skipped-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('collapsed')
-            $('#skipped-collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('collapsed')
-            $('#skipped-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('show')
-            $('#skipped-collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('show')
-            $('#skipped-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('collapsed')
-            $('#skipped-collapse-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('collapsed')
-            $('#skipped-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('show')
-            $('#skipped-collapse-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('show')
-            $('#skipped-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('collapsed')
-            $('#skipped-collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('collapsed')
-            $('#skipped-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('show')
-            $('#skipped-collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('show')
-            $('#skipped-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('collapsed')
-            $('#skipped-collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('collapsed')
-            $('#skipped-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('show')
-            $('#skipped-collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('show')
-            $('#skipped-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('collapsed')
-            $('#skipped-collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('collapsed')
-            $('#skipped-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('show')
-            $('#skipped-collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('show')
-            $('#skipped-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('collapsed')
-            $('#skipped-collapse-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('collapsed')
-            $('#skipped-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('show')
-            $('#skipped-collapse-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('show')
+            $('#skipped-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('collapsed')
+            $('#skipped-collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('collapsed')
+            $('#skipped-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('show')
+            $('#skipped-collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('show')
+            $('#skipped-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('collapsed')
+            $('#skipped-collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('collapsed')
+            $('#skipped-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('show')
+            $('#skipped-collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('show')
+            $('#skipped-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('collapsed')
+            $('#skipped-collapse-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('collapsed')
+            $('#skipped-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('show')
+            $('#skipped-collapse-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('show')
+            $('#skipped-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('collapsed')
+            $('#skipped-collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('collapsed')
+            $('#skipped-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('show')
+            $('#skipped-collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('show')
+            $('#skipped-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('collapsed')
+            $('#skipped-collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('collapsed')
+            $('#skipped-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('show')
+            $('#skipped-collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('show')
+            $('#skipped-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('collapsed')
+            $('#skipped-collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('collapsed')
+            $('#skipped-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('show')
+            $('#skipped-collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('show')
         $('#openAllSkipped').html("Collapse All Skipped Tests");
         break;
     case 2:
-            $('#skipped-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('collapsed')
-            $('#skipped-collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').addClass('collapsed')
-            $('#skipped-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('show')
-            $('#skipped-collapse-a3d3b0b8-2c7e-4ca8-9f58-e03a148460c6').removeClass('show')
-            $('#skipped-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('collapsed')
-            $('#skipped-collapse-a39aded7-8025-4948-ac2c-da266335e9a0').addClass('collapsed')
-            $('#skipped-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('show')
-            $('#skipped-collapse-a39aded7-8025-4948-ac2c-da266335e9a0').removeClass('show')
-            $('#skipped-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('collapsed')
-            $('#skipped-collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').addClass('collapsed')
-            $('#skipped-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('show')
-            $('#skipped-collapse-20c9a6bd-3486-4e0e-85f6-96285ab264bf').removeClass('show')
-            $('#skipped-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('collapsed')
-            $('#skipped-collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').addClass('collapsed')
-            $('#skipped-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('show')
-            $('#skipped-collapse-2d0d05ac-18e4-4668-8ffb-9f57c1b0b294').removeClass('show')
-            $('#skipped-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('collapsed')
-            $('#skipped-collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').addClass('collapsed')
-            $('#skipped-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('show')
-            $('#skipped-collapse-07422fc8-92fa-4c40-96ac-48d10fd7da19').removeClass('show')
-            $('#skipped-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('collapsed')
-            $('#skipped-collapse-30a45a50-e59f-445a-ab50-67b592e8657a').addClass('collapsed')
-            $('#skipped-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('show')
-            $('#skipped-collapse-30a45a50-e59f-445a-ab50-67b592e8657a').removeClass('show')
+            $('#skipped-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('collapsed')
+            $('#skipped-collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').addClass('collapsed')
+            $('#skipped-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('show')
+            $('#skipped-collapse-00c5a5d4-63f5-4532-93a8-7b9436a6eac8').removeClass('show')
+            $('#skipped-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('collapsed')
+            $('#skipped-collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').addClass('collapsed')
+            $('#skipped-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('show')
+            $('#skipped-collapse-9afc6830-6c67-43cb-82bd-2e703c366ed6').removeClass('show')
+            $('#skipped-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('collapsed')
+            $('#skipped-collapse-66638d7f-19fe-4338-9980-6f7350e17e59').addClass('collapsed')
+            $('#skipped-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('show')
+            $('#skipped-collapse-66638d7f-19fe-4338-9980-6f7350e17e59').removeClass('show')
+            $('#skipped-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('collapsed')
+            $('#skipped-collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').addClass('collapsed')
+            $('#skipped-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('show')
+            $('#skipped-collapse-77fa4aab-7c9b-4cf3-a404-1a2d11344a03').removeClass('show')
+            $('#skipped-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('collapsed')
+            $('#skipped-collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').addClass('collapsed')
+            $('#skipped-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('show')
+            $('#skipped-collapse-b0296c99-5a0a-41b4-b0eb-21f1d840b2a8').removeClass('show')
+            $('#skipped-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('collapsed')
+            $('#skipped-collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').addClass('collapsed')
+            $('#skipped-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('show')
+            $('#skipped-collapse-0f0487f7-a838-4cce-912a-cf9385aad96a').removeClass('show')
         $('#openAllSkipped').html("Expand All Skipped Tests");
         break;
 }
