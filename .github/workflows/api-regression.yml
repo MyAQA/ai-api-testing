@@ -54,12 +54,27 @@ jobs:
             exit 1
           fi
 
-          response=$(curl -sS --fail-with-body -G "${JIRA_BASE_URL%/}/rest/api/3/search/jql" \
+          base="${JIRA_BASE_URL%/}"
+
+          # Jira answers bad credentials as an anonymous user (empty search), so check auth explicitly
+          me=$(curl -sS -o /tmp/me.json -w '%{http_code}' -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
+            -H 'Accept: application/json' "$base/rest/api/3/myself")
+          if [ "$me" != "200" ]; then
+            echo "::error::Jira authentication failed (HTTP $me). Check JIRA_EMAIL and JIRA_API_TOKEN (a classic, unscoped API token)."
+            exit 1
+          fi
+          echo "Authenticated to Jira as: $(jq -r '.displayName' /tmp/me.json)"
+
+          response=$(curl -sS --fail-with-body -G "$base/rest/api/3/search/jql" \
             -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H 'Accept: application/json' \
             --data-urlencode "jql=$JIRA_JQL" \
             --data-urlencode 'fields=summary' \
             --data-urlencode 'maxResults=50')
 
+          if ! echo "$response" | jq -e '.issues | type == "array"' > /dev/null; then
+            echo "::error::Unexpected Jira response: $(echo "$response" | head -c 500)"
+            exit 1
+          fi
           count=$(echo "$response" | jq '.issues | length')
           {
             echo "### Jira gate"
