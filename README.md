@@ -27,7 +27,7 @@ Workflow: `.github/workflows/api-regression.yml`
 |---|---|
 | push to `main` / pull request (changes in `postman/**`) | runs the regression |
 | manual (`workflow_dispatch`) | runs the regression; tick `check_jira` to go through the Jira gate |
-| schedule, Mondays 07:00 UTC | asks Jira for `labels = "api-test" AND status = "Testing"` (override with the repository variable `JIRA_JQL`); runs only if at least one ticket is found |
+| schedule, Mondays 07:00 UTC | asks Jira for `labels = "api-testing" AND status = "Ready for QA"` (override with the repository variable `JIRA_JQL`); runs only if at least one ticket is found |
 
 Assertion counts (total / passed / failed) are in each run's summary.
 

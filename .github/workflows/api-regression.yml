@@ -25,7 +25,7 @@ concurrency:
 
 env:
   # Override with the repository variable JIRA_JQL (Settings -> Secrets and variables -> Actions -> Variables)
-  JIRA_JQL: ${{ vars.JIRA_JQL || 'labels = "api-test" AND status = "Testing"' }}
+  JIRA_JQL: ${{ vars.JIRA_JQL || 'labels = "api-testing" AND status = "Ready for QA"' }}
 
 jobs:
   jira-gate:
