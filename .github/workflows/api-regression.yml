@@ -1,0 +1,164 @@
+name: API regression (Newman)
+
+on:
+  push:
+    branches: [main]
+    paths: ['postman/**', '.github/workflows/api-regression.yml']
+  pull_request:
+    paths: ['postman/**', '.github/workflows/api-regression.yml']
+  workflow_dispatch:
+    inputs:
+      check_jira:
+        description: 'Run only if Jira has api-testing tickets in Ready for QA (same as the weekly schedule)'
+        type: boolean
+        default: false
+  schedule:
+    # Every Monday at 07:00 UTC; regression starts only when Jira has work for QA
+    - cron: '0 7 * * 1'
+
+permissions:
+  contents: write   # push the HTML report to the gh-pages branch
+
+concurrency:
+  group: api-regression-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Override with the repository variable JIRA_JQL (Settings -> Secrets and variables -> Actions -> Variables)
+  JIRA_JQL: ${{ vars.JIRA_JQL || 'labels = "api-test" AND status = "Testing"' }}
+
+jobs:
+  jira-gate:
+    name: Jira gate (scheduled runs)
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.decide.outputs.should_run }}
+    steps:
+      - name: Decide whether to run the regression
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          CHECK_JIRA: ${{ inputs.check_jira }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        run: |
+          if [ "$EVENT" != "schedule" ] && [ "$CHECK_JIRA" != "true" ]; then
+            echo "Triggered by $EVENT: Jira check skipped, running regression."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ -z "$JIRA_BASE_URL" ] || [ -z "$JIRA_EMAIL" ] || [ -z "$JIRA_API_TOKEN" ]; then
+            echo "::error::Secrets JIRA_BASE_URL, JIRA_EMAIL and JIRA_API_TOKEN must be set."
+            exit 1
+          fi
+
+          response=$(curl -sS --fail-with-body -G "${JIRA_BASE_URL%/}/rest/api/3/search/jql" \
+            -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H 'Accept: application/json' \
+            --data-urlencode "jql=$JIRA_JQL" \
+            --data-urlencode 'fields=summary' \
+            --data-urlencode 'maxResults=50')
+
+          count=$(echo "$response" | jq '.issues | length')
+          {
+            echo "### Jira gate"
+            echo "JQL: \`$JIRA_JQL\`"
+            echo "Tickets found: **$count**"
+            echo "$response" | jq -r '.issues[] | "- \(.key): \(.fields.summary)"'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$count" -gt 0 ]; then
+            echo "$count ticket(s) ready for QA: running regression."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No api-testing tickets in Ready for QA: regression skipped."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  newman:
+    name: Run Petstore CRUD collection
+    needs: jira-gate
+    if: needs.jira-gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Newman and HTML reporter
+        run: npm install -g newman@6 newman-reporter-htmlextra@1
+
+      - name: Run collection
+        id: newman
+        continue-on-error: true
+        run: |
+          mkdir -p reports
+          newman run postman/petstore-crud.postman_collection.json \
+            -e postman/petstore.postman_environment.json \
+            --reporters cli,htmlextra,json,junit \
+            --reporter-htmlextra-export reports/index.html \
+            --reporter-htmlextra-title "Petstore CRUD regression #${{ github.run_number }}" \
+            --reporter-json-export reports/newman.json \
+            --reporter-junit-export reports/junit.xml
+
+      - name: Assertion summary
+        if: always()
+        run: |
+          total=$(jq '.run.stats.assertions.total' reports/newman.json)
+          failed=$(jq '.run.stats.assertions.failed' reports/newman.json)
+          passed=$((total - failed))
+          echo "Assertions: $total total, $passed passed, $failed failed"
+          {
+            echo "### Newman results"
+            echo "| Assertions | Passed | Failed |"
+            echo "|---|---|---|"
+            echo "| $total | $passed | $failed |"
+            if [ "$failed" -gt 0 ]; then
+              echo
+              echo "Failures:"
+              jq -r '.run.failures[] | "- \(.source.name): \(.error.test) — \(.error.message)"' reports/newman.json
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report-${{ github.run_number }}
+          path: reports/
+
+      - name: Prepare Pages content
+        if: always()
+        run: |
+          mkdir -p site/runs/${{ github.run_number }}
+          cp reports/index.html site/index.html
+          cp reports/index.html site/runs/${{ github.run_number }}/index.html
+
+      - name: Publish report to GitHub Pages
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: site
+          keep_files: true
+          commit_message: 'Report for run #${{ github.run_number }}'
+
+      - name: Links
+        if: always()
+        run: |
+          base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          {
+            echo "### Report"
+            echo "- Latest: $base/"
+            echo "- This run: $base/runs/${{ github.run_number }}/"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail job if assertions failed
+        if: steps.newman.outcome == 'failure'
+        run: |
+          echo "::error::Newman reported failures, see the report."
+          exit 1
