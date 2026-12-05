@@ -29,7 +29,7 @@ env:
 
 jobs:
   jira-gate:
-    name: Check Jira for Ready for QA tickets
+    name: Jira gate (scheduled runs)
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.decide.outputs.should_run }}
