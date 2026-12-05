@@ -115,7 +115,7 @@ jobs:
             -e postman/petstore.postman_environment.json \
             --reporters cli,htmlextra,json,junit \
             --reporter-htmlextra-export reports/index.html \
-            --reporter-htmlextra-title "Petstore CRUD regression #${{ github.run_number }}" \
+            --reporter-htmlextra-title "Petstore CRUD regression #${{ github.run_number }}"             --reporter-htmlextra-logs             --reporter-htmlextra-showEnvironmentData             --verbose \
             --reporter-json-export reports/newman.json \
             --reporter-junit-export reports/junit.xml
 

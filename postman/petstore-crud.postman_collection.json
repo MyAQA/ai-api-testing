@@ -99,7 +99,8 @@
               "language": "json"
             }
           }
-        }
+        },
+        "description": "**POST /pet**\n\nPre-request script:\n\n```javascript\n// Unique id per run so parallel/previous runs on the shared Petstore do not collide\nconst petId = Date.now() * 1000 + Math.floor(Math.random() * 1000);\npm.collectionVariables.set(\"petId\", String(petId));\npm.collectionVariables.set(\"petName\", \"Rex-\" + petId);\npm.collectionVariables.set(\"petStatus\", \"available\");\npm.collectionVariables.set(\"updatedName\", \"Rex-updated-\" + petId);\npm.collectionVariables.set(\"updatedStatus\", \"sold\");\n```\n\nTests:\n\n```javascript\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.have.header(\"Content-Type\");\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\nconst pet = pm.response.json();\npm.test(\"id matches the created pet\", function () {\n    pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(\"petId\"));\n});\npm.test(\"Created pet name is \" + pm.collectionVariables.get(\"petName\"), function () {\n    pm.expect(pet.name).to.eql(pm.collectionVariables.get(\"petName\"));\n});\npm.test(\"Created pet status is \" + pm.collectionVariables.get(\"petStatus\"), function () {\n    pm.expect(pet.status).to.eql(pm.collectionVariables.get(\"petStatus\"));\n});\n\nconst petSchema = {\n    type: \"object\",\n    required: [\"id\", \"name\", \"photoUrls\"],\n    properties: {\n        id: { type: \"integer\" },\n        name: { type: \"string\" },\n        category: { type: \"object\", properties: { id: { type: \"integer\" }, name: { type: \"string\" } } },\n        photoUrls: { type: \"array\", items: { type: \"string\" } },\n        tags: { type: \"array\", items: { type: \"object\" } },\n        status: { type: \"string\", enum: [\"available\", \"pending\", \"sold\"] }\n    }\n};\npm.test(\"Body matches Pet schema\", function () {\n    pm.response.to.have.jsonSchema(petSchema);\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
       }
     },
     {
@@ -168,7 +169,8 @@
             "pet",
             "{{petId}}"
           ]
-        }
+        },
+        "description": "**GET /pet/{{petId}}**\n\nTests:\n\n```javascript\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.have.header(\"Content-Type\");\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\nconst pet = pm.response.json();\npm.test(\"id matches the created pet\", function () {\n    pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(\"petId\"));\n});\npm.test(\"Stored pet name is \" + pm.collectionVariables.get(\"petName\"), function () {\n    pm.expect(pet.name).to.eql(pm.collectionVariables.get(\"petName\"));\n});\npm.test(\"Stored pet status is \" + pm.collectionVariables.get(\"petStatus\"), function () {\n    pm.expect(pet.status).to.eql(pm.collectionVariables.get(\"petStatus\"));\n});\n\nconst petSchema = {\n    type: \"object\",\n    required: [\"id\", \"name\", \"photoUrls\"],\n    properties: {\n        id: { type: \"integer\" },\n        name: { type: \"string\" },\n        category: { type: \"object\", properties: { id: { type: \"integer\" }, name: { type: \"string\" } } },\n        photoUrls: { type: \"array\", items: { type: \"string\" } },\n        tags: { type: \"array\", items: { type: \"object\" } },\n        status: { type: \"string\", enum: [\"available\", \"pending\", \"sold\"] }\n    }\n};\npm.test(\"Body matches Pet schema\", function () {\n    pm.response.to.have.jsonSchema(petSchema);\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
       }
     },
     {
@@ -260,7 +262,8 @@
               "language": "json"
             }
           }
-        }
+        },
+        "description": "**PUT /pet**\n\nPre-request script:\n\n```javascript\n// The update reuses the same body template with new values\npm.collectionVariables.set(\"petName\", pm.collectionVariables.get(\"updatedName\"));\npm.collectionVariables.set(\"petStatus\", pm.collectionVariables.get(\"updatedStatus\"));\n```\n\nTests:\n\n```javascript\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.have.header(\"Content-Type\");\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\nconst pet = pm.response.json();\npm.test(\"id matches the created pet\", function () {\n    pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(\"petId\"));\n});\npm.test(\"Updated name is \" + pm.collectionVariables.get(\"updatedName\"), function () {\n    pm.expect(pet.name).to.eql(pm.collectionVariables.get(\"updatedName\"));\n});\npm.test(\"Updated status is \" + pm.collectionVariables.get(\"updatedStatus\"), function () {\n    pm.expect(pet.status).to.eql(pm.collectionVariables.get(\"updatedStatus\"));\n});\n\nconst petSchema = {\n    type: \"object\",\n    required: [\"id\", \"name\", \"photoUrls\"],\n    properties: {\n        id: { type: \"integer\" },\n        name: { type: \"string\" },\n        category: { type: \"object\", properties: { id: { type: \"integer\" }, name: { type: \"string\" } } },\n        photoUrls: { type: \"array\", items: { type: \"string\" } },\n        tags: { type: \"array\", items: { type: \"object\" } },\n        status: { type: \"string\", enum: [\"available\", \"pending\", \"sold\"] }\n    }\n};\npm.test(\"Body matches Pet schema\", function () {\n    pm.response.to.have.jsonSchema(petSchema);\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
       }
     },
     {
@@ -329,7 +332,8 @@
             "pet",
             "{{petId}}"
           ]
-        }
+        },
+        "description": "**GET /pet/{{petId}}**\n\nTests:\n\n```javascript\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Content-Type is JSON\", function () {\n    pm.response.to.have.header(\"Content-Type\");\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\nconst pet = pm.response.json();\npm.test(\"id matches the created pet\", function () {\n    pm.expect(String(pet.id)).to.eql(pm.collectionVariables.get(\"petId\"));\n});\npm.test(\"Update persisted: name is \" + pm.collectionVariables.get(\"updatedName\"), function () {\n    pm.expect(pet.name).to.eql(pm.collectionVariables.get(\"updatedName\"));\n});\npm.test(\"Update persisted: status is \" + pm.collectionVariables.get(\"updatedStatus\"), function () {\n    pm.expect(pet.status).to.eql(pm.collectionVariables.get(\"updatedStatus\"));\n});\n\nconst petSchema = {\n    type: \"object\",\n    required: [\"id\", \"name\", \"photoUrls\"],\n    properties: {\n        id: { type: \"integer\" },\n        name: { type: \"string\" },\n        category: { type: \"object\", properties: { id: { type: \"integer\" }, name: { type: \"string\" } } },\n        photoUrls: { type: \"array\", items: { type: \"string\" } },\n        tags: { type: \"array\", items: { type: \"object\" } },\n        status: { type: \"string\", enum: [\"available\", \"pending\", \"sold\"] }\n    }\n};\npm.test(\"Body matches Pet schema\", function () {\n    pm.response.to.have.jsonSchema(petSchema);\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
       }
     },
     {
@@ -371,7 +375,8 @@
             "pet",
             "{{petId}}"
           ]
-        }
+        },
+        "description": "**DELETE /pet/{{petId}}**\n\nTests:\n\n```javascript\npm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Body confirms deletion\", function () {\n    pm.expect(pm.response.text()).to.include(\"Pet deleted\");\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
       }
     },
     {
@@ -413,7 +418,26 @@
             "pet",
             "{{petId}}"
           ]
-        }
+        },
+        "description": "**GET /pet/{{petId}}**\n\nTests:\n\n```javascript\npm.test(\"Status code is 404\", function () {\n    pm.response.to.have.status(404);\n});\npm.test(\"Body says Pet not found\", function () {\n    pm.expect(pm.response.text()).to.include(\"Pet not found\");\n});\n\npm.test(\"Response time is below 5000 ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(5000);\n});\n```\n"
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Logged for every request; shown under \"Console Logs\" in the HTML report and in the CLI output",
+          "const req = pm.request;",
+          "console.log(`${req.method} ${req.url.toString()}`);",
+          "if (req.body && req.body.raw) {",
+          "    console.log(\"Request body: \" + pm.variables.replaceIn(req.body.raw));",
+          "}",
+          "console.log(`Status: ${pm.response.code} ${pm.response.status} (${pm.response.responseTime} ms)`);",
+          "console.log(\"Response body: \" + pm.response.text());"
+        ]
       }
     }
   ],
